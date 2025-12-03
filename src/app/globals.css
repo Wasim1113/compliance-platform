@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ChatGPT/Claude Inspired - Minimal Black/Gray */
+  --background: #0d0d0d;
+  /* Pure Black (slightly lifted) */
+  --foreground: #ececec;
+  /* Light Gray Text */
+
+  --card: #1a1a1a;
+  /* Dark Gray Cards */
+  --card-foreground: #ececec;
+
+  --primary: #3b82f6;
+  /* Subtle Blue Accent */
+  --primary-foreground: #ffffff;
+
+  --secondary: #2a2a2a;
+  /* Medium Gray */
+  --secondary-foreground: #d1d1d1;
+
+  --muted: #2a2a2a;
+  --muted-foreground: #8e8e8e;
+  /* Dimmed Text */
+
+  --accent: #2a2a2a;
+  --accent-foreground: #ececec;
+
+  --destructive: #ef4444;
+  /* Red for errors */
+  --destructive-foreground: #ffffff;
+
+  --border: #2a2a2a;
+  /* Subtle Borders */
+  --input: #1a1a1a;
+  --ring: #3b82f6;
+
+  --success: #10b981;
+  /* Green for success states */
+  --warning: #f59e0b;
+  /* Amber for warnings */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  color: var(--foreground);
 }
