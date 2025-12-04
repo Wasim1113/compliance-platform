@@ -107,9 +107,11 @@ export async function chatWithGemini(
         try {
             console.log(`🤖 Gemini API call attempt ${attempt + 1}/${MAX_RETRIES}`);
 
-            // Use Gemini Pro (standard model) for maximum compatibility
+            // Use Gemini 1.5 Pro for better reasoning and legal analysis
             const model = genAI.getGenerativeModel({
-                model: "gemini-pro",
+                model: "gemini-3-pro-preview",
+                // @ts-expect-error - The SDK types might be missing googleSearch, but the API requires it.
+                tools: [{ googleSearch: {} }],
                 safetySettings: [
                     {
                         category: HarmCategory.HARM_CATEGORY_HARASSMENT,
@@ -128,7 +130,7 @@ export async function chatWithGemini(
                         threshold: HarmBlockThreshold.BLOCK_NONE,
                     },
                 ],
-                systemInstruction: "You are a regulatory compliance assistant. Help users understand regulations, controls, and compliance requirements. Provide clear, professional guidance on regulatory matters.",
+                systemInstruction: "You are a regulatory compliance assistant. Help users understand regulations, controls, and compliance requirements. You have access to Google Search to find real-time information, news, and updates. Use it when asked about current events, recent regulatory changes, or specific facts. Provide clear, professional guidance.",
             });
 
             // Optimize context: only send the last 10 messages

@@ -1,69 +1,63 @@
-import { ControlCard } from "@/components/controls/control-card";
+import { getControls } from "@/lib/data/controls";
+import { ControlsTable } from "@/components/controls/controls-table";
 import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
-import { Control } from "@/lib/data/controls";
+import { Plus, Download, Filter } from "lucide-react";
 
 export default async function ControlsPage() {
-    const supabase = await createClient();
-    const { data: controlsData, error } = await supabase.from("controls").select("*");
-
-    const controls: Control[] = controlsData?.map((ctrl) => {
-        let status: Control["status"] = "Missing";
-        if (ctrl.status === "compliant") status = "Implemented";
-        else if (ctrl.status === "in_progress") status = "Partial";
-        else if (ctrl.status === "not_started") status = "Missing";
-
-        return {
-            id: ctrl.id,
-            code: ctrl.code,
-            title: ctrl.title,
-            description: ctrl.description || "",
-            status: status,
-            owner: ctrl.owner || "Unassigned",
-            lastUpdated: ctrl.last_assessed
-                ? new Date(ctrl.last_assessed).toISOString().split("T")[0]
-                : new Date().toISOString().split("T")[0],
-        };
-    }) || [];
+    const controls = await getControls();
 
     return (
-        <div className="space-y-8">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col h-full space-y-6 p-8 max-w-[1600px] mx-auto">
+            <div className="flex items-end justify-between">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight text-foreground font-serif">
-                        Control Library
-                    </h1>
-                    <p className="text-muted-foreground">
-                        Manage your internal controls and map them to regulatory requirements.
+                    <h1 className="text-3xl font-serif font-medium text-foreground tracking-tight">Controls Library</h1>
+                    <p className="text-muted-foreground mt-2 max-w-2xl leading-relaxed">
+                        Manage and monitor your organization's compliance controls.
+                        Link technical implementations to regulatory requirements.
                     </p>
                 </div>
-                <Button className="gap-2">
-                    <Plus className="h-4 w-4" />
-                    New Control
-                </Button>
+                <div className="flex gap-3">
+                    <Button variant="outline" size="sm" className="h-9">
+                        <Filter className="mr-2 h-4 w-4" />
+                        Filter
+                    </Button>
+                    <Button variant="outline" size="sm" className="h-9">
+                        <Download className="mr-2 h-4 w-4" />
+                        Export
+                    </Button>
+                    <Button size="sm" className="h-9">
+                        <Plus className="mr-2 h-4 w-4" />
+                        New Control
+                    </Button>
+                </div>
             </div>
 
-            {error && (
-                <div className="rounded-lg border border-destructive bg-destructive/10 p-4 text-destructive">
-                    <p className="font-semibold">Error loading controls</p>
-                    <p className="text-sm">{error.message}</p>
+            <div className="grid grid-cols-4 gap-4 mb-2">
+                <div className="p-4 rounded-sm border border-border bg-card shadow-sm">
+                    <div className="text-sm font-medium text-muted-foreground mb-1">Total Controls</div>
+                    <div className="text-2xl font-serif font-medium">{controls.length}</div>
                 </div>
-            )}
-
-            {controls.length === 0 && !error && (
-                <div className="rounded-lg border border-border bg-muted/50 p-8 text-center">
-                    <p className="text-muted-foreground">
-                        No controls found. Run the database deployment script to seed data.
-                    </p>
+                <div className="p-4 rounded-sm border border-border bg-card shadow-sm">
+                    <div className="text-sm font-medium text-muted-foreground mb-1">Passing</div>
+                    <div className="text-2xl font-serif font-medium text-emerald-600">
+                        {controls.filter(c => c.status === 'passing' || c.status === 'compliant').length}
+                    </div>
                 </div>
-            )}
-
-            <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
-                {controls.map((control) => (
-                    <ControlCard key={control.id} control={control} />
-                ))}
+                <div className="p-4 rounded-sm border border-border bg-card shadow-sm">
+                    <div className="text-sm font-medium text-muted-foreground mb-1">Failing</div>
+                    <div className="text-2xl font-serif font-medium text-red-600">
+                        {controls.filter(c => c.status === 'failing' || c.status === 'non_compliant').length}
+                    </div>
+                </div>
+                <div className="p-4 rounded-sm border border-border bg-card shadow-sm">
+                    <div className="text-sm font-medium text-muted-foreground mb-1">Coverage</div>
+                    <div className="text-2xl font-serif font-medium">
+                        {Math.round((controls.filter(c => c.status === 'passing' || c.status === 'compliant').length / (controls.length || 1)) * 100)}%
+                    </div>
+                </div>
             </div>
+
+            <ControlsTable controls={controls} />
         </div>
     );
 }

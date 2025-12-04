@@ -1,44 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  /* ChatGPT/Claude Inspired - Minimal Black/Gray */
-  --background: #0d0d0d;
-  /* Pure Black (slightly lifted) */
-  --foreground: #ececec;
-  /* Light Gray Text */
+  /* Harvey AI Inspired - Premium Legal Aesthetic */
+  /* Light Mode: Warm Paper & Sharp Ink */
+  --background: #f9f9f7;
+  /* Warm off-white, like high-quality paper */
+  --foreground: #1c1c1c;
+  /* Sharp, near-black ink */
 
-  --card: #1a1a1a;
-  /* Dark Gray Cards */
-  --card-foreground: #ececec;
+  --card: #ffffff;
+  --card-foreground: #1c1c1c;
 
-  --primary: #3b82f6;
-  /* Subtle Blue Accent */
+  --popover: #ffffff;
+  --popover-foreground: #1c1c1c;
+
+  --primary: #1c1c1c;
+  /* Primary actions are bold and black */
   --primary-foreground: #ffffff;
 
-  --secondary: #2a2a2a;
-  /* Medium Gray */
-  --secondary-foreground: #d1d1d1;
+  --secondary: #e8e8e6;
+  /* Subtle warm gray for secondary elements */
+  --secondary-foreground: #1c1c1c;
 
-  --muted: #2a2a2a;
-  --muted-foreground: #8e8e8e;
-  /* Dimmed Text */
+  --muted: #f0f0ee;
+  --muted-foreground: #666666;
+  /* Classic gray for muted text */
 
-  --accent: #2a2a2a;
-  --accent-foreground: #ececec;
+  --accent: #e8e8e6;
+  --accent-foreground: #1c1c1c;
 
-  --destructive: #ef4444;
-  /* Red for errors */
+  --destructive: #991b1b;
+  /* Deep red, serious */
   --destructive-foreground: #ffffff;
 
-  --border: #2a2a2a;
-  /* Subtle Borders */
-  --input: #1a1a1a;
-  --ring: #3b82f6;
+  --border: #e0e0dc;
+  /* Subtle warm border */
+  --input: #e0e0dc;
+  --ring: #1c1c1c;
 
-  --success: #10b981;
-  /* Green for success states */
-  --warning: #f59e0b;
-  /* Amber for warnings */
+  --radius: 0.25rem;
+  /* 4px - Sharp, professional corners */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark Mode: Deep Charcoal & Muted Silver */
+    --background: #0c0c0c;
+    /* Deep, rich black */
+    --foreground: #ededed;
+    /* Soft white */
+
+    --card: #141414;
+    /* Slightly lighter charcoal */
+    --card-foreground: #ededed;
+
+    --popover: #141414;
+    --popover-foreground: #ededed;
+
+    --primary: #ededed;
+    --primary-foreground: #0c0c0c;
+
+    --secondary: #262626;
+    --secondary-foreground: #ededed;
+
+    --muted: #262626;
+    --muted-foreground: #888888;
+
+    --accent: #262626;
+    --accent-foreground: #ededed;
+
+    --destructive: #7f1d1d;
+    --destructive-foreground: #ededed;
+
+    --border: #262626;
+    --input: #262626;
+    --ring: #ededed;
+  }
 }
 
 @theme inline {
@@ -47,6 +84,9 @@
 
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
@@ -67,8 +107,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-success: var(--success);
-  --color-warning: var(--warning);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: calc(var(--radius));
+  --radius-lg: calc(var(--radius) + 2px);
 
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
@@ -78,8 +119,11 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* Typography Overrides for "Legal" Feel */
 h1,
 h2,
 h3,
@@ -87,5 +131,26 @@ h4,
 h5,
 h6 {
   font-family: var(--font-serif);
-  color: var(--foreground);
+  font-weight: 400;
+  /* Lighter weights for elegance */
+  letter-spacing: -0.02em;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
 }

@@ -1,6 +1,6 @@
-import { RegulationCard } from "@/components/regulations/regulation-card";
 import { Button } from "@/components/ui/button";
-import { Filter, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Filter, Search, Plus, FileText, Download, Share2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { Regulation } from "@/lib/data/regulations";
 
@@ -45,46 +45,74 @@ export default async function RegulationsPage() {
     }) || [];
 
     return (
-        <div className="space-y-8">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col h-full space-y-8 max-w-6xl mx-auto w-full">
+            <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight text-foreground font-serif">
-                        Regulations
-                    </h1>
-                    <p className="text-muted-foreground">
-                        Browse and analyze global regulatory frameworks.
-                    </p>
+                    <h1 className="text-2xl font-serif font-medium tracking-tight text-foreground">Regulations</h1>
+                    <p className="text-muted-foreground mt-1">Browse and analyze global regulatory frameworks.</p>
                 </div>
-                <div className="flex items-center gap-2">
-                    <Button variant="outline" size="sm" className="gap-2">
+                <div className="flex items-center gap-3">
+                    <Button variant="outline" className="gap-2">
                         <Filter className="h-4 w-4" />
                         Filter
                     </Button>
-                    <Button variant="default" size="sm" className="gap-2">
-                        <Search className="h-4 w-4" />
-                        Search
+                    <Button className="gap-2">
+                        <Plus className="h-4 w-4" />
+                        Add Regulation
                     </Button>
                 </div>
             </div>
 
+            <div className="flex items-center gap-2 border-b border-border pb-4">
+                <div className="relative flex-1 max-w-2xl">
+                    <Search className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    <Input placeholder="Search regulations..." className="pl-8 bg-background" />
+                </div>
+            </div>
+
             {error && (
-                <div className="rounded-lg border border-destructive bg-destructive/10 p-4 text-destructive">
-                    <p className="font-semibold">Error loading regulations</p>
+                <div className="rounded-sm border border-destructive bg-destructive/10 p-4 text-destructive">
+                    <p className="font-medium">Error loading regulations</p>
                     <p className="text-sm">{error.message}</p>
                 </div>
             )}
 
-            {regulations.length === 0 && !error && (
-                <div className="rounded-lg border border-border bg-muted/50 p-8 text-center">
-                    <p className="text-muted-foreground">
-                        No regulations found. Run the database deployment script to seed data.
-                    </p>
-                </div>
-            )}
-
-            <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
-                {regulations.map((regulation) => (
-                    <RegulationCard key={regulation.id} regulation={regulation} />
+            <div className="space-y-4">
+                {regulations.map((reg) => (
+                    <div key={reg.id} className="group flex flex-col sm:flex-row sm:items-start justify-between p-6 rounded-sm border border-border bg-card hover:shadow-md transition-all cursor-pointer">
+                        <div className="flex items-start gap-4 flex-1">
+                            <div className="mt-1 p-2 rounded-sm bg-secondary text-secondary-foreground">
+                                <FileText className="h-5 w-5" />
+                            </div>
+                            <div className="space-y-2">
+                                <div>
+                                    <h3 className="text-lg font-serif font-medium text-foreground group-hover:text-primary transition-colors">{reg.title}</h3>
+                                    <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground uppercase tracking-wider font-medium">
+                                        <span>{reg.region}</span>
+                                        <span>•</span>
+                                        <span>{reg.industry}</span>
+                                        <span>•</span>
+                                        <span>{reg.date}</span>
+                                    </div>
+                                </div>
+                                <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">{reg.summary}</p>
+                            </div>
+                        </div>
+                        <div className="flex flex-row sm:flex-col items-center sm:items-end gap-4 mt-4 sm:mt-0 ml-0 sm:ml-6">
+                            <div className="text-right">
+                                <div className="text-2xl font-serif font-medium">{reg.applicabilityScore}%</div>
+                                <div className="text-xs text-muted-foreground">Relevance</div>
+                            </div>
+                            <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <Button variant="ghost" size="icon">
+                                    <Download className="h-4 w-4" />
+                                </Button>
+                                <Button variant="ghost" size="icon">
+                                    <Share2 className="h-4 w-4" />
+                                </Button>
+                            </div>
+                        </div>
+                    </div>
                 ))}
             </div>
         </div>
