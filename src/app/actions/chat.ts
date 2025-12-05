@@ -6,10 +6,6 @@ import { searchDocuments, formatSearchResultsForRAG, SearchResult } from "@/lib/
 
 // Initialize the API client with validation
 const apiKey = process.env.GEMINI_API_KEY || "";
-console.log("DEBUG: Checking GEMINI_API_KEY...");
-console.log("DEBUG: GEMINI_API_KEY present:", !!apiKey);
-console.log("DEBUG: GEMINI_API_KEY length:", apiKey ? apiKey.length : 0);
-console.log("DEBUG: Available Env Vars:", Object.keys(process.env).join(", "));
 
 if (!apiKey && process.env.NODE_ENV === "production") {
     console.error("⚠️  GEMINI_API_KEY is not set in environment variables");

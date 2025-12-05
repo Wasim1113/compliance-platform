@@ -15,7 +15,7 @@ export function Sidebar() {
         <aside className="flex h-screen w-64 flex-col border-r border-border bg-background text-foreground">
             <div className="flex h-16 items-center px-6 border-b border-border/40">
                 <div className="flex items-center gap-2">
-                    <span className="text-lg font-serif font-medium tracking-tight">Harvey AI</span>
+                    <span className="text-lg font-serif font-medium tracking-tight">CompliantAI</span>
                 </div>
             </div>
             <nav className="flex-1 space-y-1 p-4">
