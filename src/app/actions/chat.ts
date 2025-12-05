@@ -2,6 +2,7 @@
 
 import { GoogleGenerativeAI, HarmCategory, HarmBlockThreshold } from "@google/generative-ai";
 import { createClient } from "@/lib/supabase/server";
+import { getSettings } from "@/app/actions/settings";
 import { searchDocuments, formatSearchResultsForRAG, SearchResult } from "@/lib/search-documents";
 
 // Initialize the API client with validation
@@ -109,10 +110,19 @@ export async function chatWithGemini(
             console.log(`🤖 Gemini API call attempt ${attempt + 1}/${MAX_RETRIES}`);
 
             // Use Gemini 1.5 Pro for better reasoning and legal analysis
+            // Fetch user settings
+            const settings = await getSettings();
+            const temperature = settings?.model_temperature ?? 0.7;
+            const customInstructions = settings?.custom_instructions ?? "";
+
+            // Initialize the model
             const model = genAI.getGenerativeModel({
                 model: "gemini-3-pro-preview",
                 // @ts-expect-error - The SDK types might be missing googleSearch, but the API requires it.
                 tools: [{ googleSearch: {} }],
+                generationConfig: {
+                    temperature: temperature,
+                },
                 safetySettings: [
                     {
                         category: HarmCategory.HARM_CATEGORY_HARASSMENT,
@@ -131,7 +141,9 @@ export async function chatWithGemini(
                         threshold: HarmBlockThreshold.BLOCK_NONE,
                     },
                 ],
-                systemInstruction: "You are a regulatory compliance assistant. Help users understand regulations, controls, and compliance requirements. You have access to Google Search to find real-time information, news, and updates. Use it when asked about current events, recent regulatory changes, or specific facts. Provide clear, professional guidance.",
+                systemInstruction: `You are a regulatory compliance assistant. Help users understand regulations, controls, and compliance requirements. You have access to Google Search to find real-time information, news, and updates. Use it when asked about current events, recent regulatory changes, or specific facts. Provide clear, professional guidance.
+                
+                ${customInstructions ? `\nUSER CUSTOM INSTRUCTIONS:\n${customInstructions}` : ""}`,
             });
 
             // Optimize context: only send the last 10 messages
